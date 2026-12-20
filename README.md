@@ -17,7 +17,7 @@ python -m venv .venv
 
 On macOS or Linux, use `.venv/bin/python` in the last two commands. If Ollama is not listening on its default port, set `OLLAMA_HOST` to the local URL before launching Streamlit. Package and model downloads require internet access. Embedding, retrieval, and generation run locally.
 
-The first launch indexes the PDFs in `.chroma/`. Later launches reuse the index for the same corpus and split settings. Gemma 3 translates the query into French. Retrieval ranks Chroma results using cosine distance and French term overlap, and Gemma 3n answers from the selected excerpts. The **Corpus and index** section in the sidebar shows the input documents, preprocessed text, sample chunks, and vector count. The chat retains previous exchanges for the current session. Use **New chat** in the sidebar to clear them.
+The first launch indexes the PDFs in `.chroma/`. Later launches reuse the index for the same corpus and split settings. Gemma 3 translates the query into French. Retrieval ranks Chroma results using cosine distance and French term overlap, and Gemma 3n answers from the selected excerpts. The **Corpus and index** tab shows the input documents, preprocessed text, sample chunks, and vector count. The chat tab retains previous questions and answers for the current session.
 
 ## Implementation
 
