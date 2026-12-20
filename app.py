@@ -27,11 +27,13 @@ def show_exchange(question, answer, hits, refs):
             meta = doc.metadata
             st.markdown(f"[**{ref}. {meta['title']}**, PDF page {meta['page']}]({meta['url']})")
         with st.expander("Retrieved passages"):
+            cols = st.columns(2)
             for number, (doc, distance) in enumerate(hits, 1):
                 meta = doc.metadata
-                st.markdown(f"**{number}. {meta['title']} | PDF page {meta['page']}**")
-                st.caption(f"{meta['chunk_id']} | Cosine distance {distance:.3f}")
-                st.code(doc.page_content, language=None, wrap_lines=True)
+                with cols[(number - 1) % 2]:
+                    st.markdown(f"**{number}. {meta['title']} | PDF page {meta['page']}**")
+                    st.caption(f"{meta['chunk_id']} | Cosine distance {distance:.3f}")
+                    st.code(doc.page_content, language=None, wrap_lines=True)
 
 
 st.title("Tunisian Digital Law Assistant")
