@@ -42,7 +42,7 @@ except Exception as error:
 
 history = st.session_state.setdefault("history", [])
 with st.sidebar:
-    if st.button("New chat", disabled=not history, width="stretch"):
+    if st.button("New chat", width="stretch"):
         history.clear()
         st.rerun()
 
